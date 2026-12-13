@@ -2,21 +2,20 @@
 {% import "form_fields.html" as fields %}
 {% block content %}
 <section class="page-intro wrap">
-  <p class="eyebrow">Contribute your experience</p>
-  <h1>Your skills can become<br><em>a useful piece of work.</em></h1>
-  <p class="lede">Tell us what you know, what you would like to learn, and the time you can realistically give. We are organizing a compassionate group of people interested in practical service.</p>
+  <h1>Contribute to Pretiola</h1>
+  <p class="lede">Volunteer your professional skills, learn alongside a mentor or help fund a project. Tell us what you can offer and how much time you have.</p>
+  <a class="form-jump text-link" href="#introduction">Go to the contribution form</a>
 </section>
-<section class="wrap section-space" aria-labelledby="ways-title">
-  <div class="section-heading"><p class="eyebrow">Ways to take part</p><h2 id="ways-title">Different experience.<br>A shared willingness to help.</h2></div>
-  <div class="work-grid contribution-grid">
-    <article class="work-card"><h3>Volunteer as an apprentice <span class="new-label">*NEW*</span></h3><p class="participation-location">(local/remote)</p><p>Build practical skills and experience you can discuss on your résumé through supervised work for a charitable mission.</p><p class="small">Opportunities depend on suitable work and supervision. No placement or accreditation is promised.</p></article>
-    <article class="work-card"><h3>Volunteer your expertise</h3><p>Bring your professional experience to a project, or mentor an apprentice and help review their work.</p><p class="small">Agree on a useful task and a realistic time commitment together.</p></article>
-    <article class="work-card"><h3>Support as a donor</h3><p>Ask about supporting the work financially. We can discuss the needs and how you want to see the contribution directed and what reporting requirements you need to ensure are in place.</p><p class="small">This form is an inquiry; it does not collect payments.</p></article>
-    <article class="work-card"><h3>Find help for your ministry</h3><p>Tell us about your ministry and the practical problem you would like help solving.</p><p><a href="/for_ministries.html">Send a ministry inquiry</a></p></article>
-  </div>
-</section>
-<section id="introduction" class="wrap form-layout">
-  <aside class="form-aside"><p class="eyebrow">Start a conversation</p><h2>A small introduction is enough.</h2><p>No CV, employer details or financial information are needed. Tell us a little about the experience you bring and what you hope to contribute.</p><h3>Before you commit</h3><p>Any assignment should set out the deliverable, time boundary, coordinator, available support and how the result will be accepted. Expenses or compensation must be agreed separately.</p><p>You can decline a proposed assignment. If your availability changes during agreed work, contact your coordinator to arrange a pause or handover.</p><p><a href="/for_ministries.html">Representing a ministry?</a></p></aside>
-  <div class="form-panel">{% include "inquiry_form.html" %}</div>
+<section class="wrap form-layout">
+  <aside class="form-aside">
+    <h2>Ways to contribute</h2>
+    <p><strong>Apprentice (local/remote) <span class="new-label">*NEW*</span></strong> Volunteer with a mentor to test a website or prepare a project update. Build skills and experience for your résumé. Opportunities depend on the work available and who can supervise it.</p>
+    <p><strong>Volunteer your expertise or mentor an apprentice.</strong> You might review donation instructions, plan a website update or help a volunteer edit a report. If you can mentor, tell us how often you can meet and review work.</p>
+    <p><strong>Support a project as a donor.</strong> You can <a href="https://srdolores-foundation.it/get_involved.html">give directly to the Sr. Dolores Foundation</a>. If you have a specific use in mind or need reports on spending, tell us before you give. We can discuss those requirements with the ministry.</p>
+    <p><strong>Find help for your ministry.</strong> <a href="/for_ministries.html">Send a ministry inquiry</a> describing the problem and the result you need.</p>
+    <h3>Before you commit</h3>
+    <p>You can introduce yourself without a CV or financial details. Before you start, we agree on the task, the time involved, who will support you and who will review the work. Any expenses or compensation require a separate agreement. You can decline a task or arrange a handover with your coordinator if your availability changes.</p>
+  </aside>
+  <div class="form-panel" id="introduction"><h2>Introduce yourself</h2>{% include "inquiry_form.html" %}</div>
 </section>
 {% endblock content %}

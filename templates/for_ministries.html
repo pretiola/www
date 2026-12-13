@@ -2,19 +2,19 @@
 {% import "form_fields.html" as fields %}
 {% block content %}
 <section class="page-intro wrap">
-  <p class="eyebrow">For ministries</p>
-  <h1>Begin with the problem.<br><em>We’ll begin by listening.</em></h1>
-  <p class="lede">Tell us about your ministry and the practical problem you are trying to solve. We will review whether Pretiola has the capacity and relevant experience to help.</p>
+  <h1>Request help for your ministry</h1>
+  <p class="lede">Tell us who you serve and what you want to accomplish. We welcome requests for help with websites, fundraising, project planning and parish education.</p>
+  <a class="form-jump text-link" href="#introduction">Go to the ministry form</a>
 </section>
 <section class="wrap form-layout">
   <aside class="form-aside">
-    <p class="eyebrow">A first conversation</p>
-    <h2>You know your mission.</h2>
-    <p>We can start with a website that needs attention, information that needs organizing, or a piece of work that needs a clearer plan.</p>
-    <p>You do not need a technology proposal, financial history or specialist terminology to get in touch.</p>
-    <h3>What happens next?</h3><p>We review the need and, where there may be a fit, reply to explore a manageable scope. Any work needs a separate agreement on responsibilities and capacity.</p>
-    <p><a href="/contribute.html">Offering your own skills instead?</a></p>
+    <h2>How we can help</h2>
+    <p>For the <a href="/#binzi">Sr. Dolores Foundation</a> in Binzi, Uganda, we help maintain the website, explain how to donate and prepare updates for supporters. A request might start with a single issue, such as donors having trouble finding bank transfer instructions on a phone.</p>
+    <p>Parishes can also request a <a href="/#faith-education">faith education talk</a>. Tell us who will attend, what questions they have and when you hope to meet.</p>
+    <h3>How we review requests</h3>
+    <p>A brief description is enough. You do not need a proposal or financial records. We review the request against the time and expertise available. If we can help, we agree with you on the work, the schedule and who will be responsible. Your ministry directs the project and makes the final decisions.</p>
+    <p><a href="/contribute.html">Volunteer your skills or support a project</a></p>
   </aside>
-  <div class="form-panel">{% include "inquiry_form.html" %}</div>
+  <div class="form-panel" id="introduction"><h2>Ministry inquiry</h2>{% include "inquiry_form.html" %}</div>
 </section>
 {% endblock content %}

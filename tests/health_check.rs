@@ -25,7 +25,7 @@ async fn health_check_works() {
     let client = reqwest::Client::new();
 
     let response = client
-        .get(format!("{}/", &address))
+        .get(format!("{}/", address))
         .send()
         .await
         .expect("Failed to execute request.");
@@ -37,6 +37,12 @@ async fn health_check_works() {
     assert!(body.contains("How we help"));
     assert!(body.contains("ministry-intake"));
     assert!(body.contains("Binzi, Uganda"));
+    assert!(body.contains(r##"href="#poc">See our work"##));
+    let work = body.find(r#"id="poc""#).unwrap();
+    let services = body.find(r#"id="advisory""#).unwrap();
+    let about = body.find(r#"id="about""#).unwrap();
+    assert!(work < services && services < about);
+    assert!(body.contains(r##"href="/terms.html#canonical-declaration""##));
 }
 
 #[actix_web::test]
@@ -44,11 +50,18 @@ async fn all_pages_return_200() {
     let address = spawn_app();
     let client = reqwest::Client::new();
 
-    let pages = ["/", "/index.html", "/terms.html", "/privacy.html"];
+    let pages = [
+        "/",
+        "/index.html",
+        "/terms.html",
+        "/privacy.html",
+        "/for_ministries.html",
+        "/contribute.html",
+    ];
 
     for page in pages {
         let response = client
-            .get(format!("{}{}", &address, page))
+            .get(format!("{}{}", address, page))
             .send()
             .await
             .unwrap_or_else(|_| panic!("Failed to request {}", page));
@@ -67,7 +80,7 @@ async fn nonexistent_page_returns_404() {
     let client = reqwest::Client::new();
 
     let response = client
-        .get(format!("{}/nonexistent.html", &address))
+        .get(format!("{}/nonexistent.html", address))
         .send()
         .await
         .expect("Failed to execute request.");
@@ -81,7 +94,7 @@ async fn sitemap_returns_valid_xml() {
     let client = reqwest::Client::new();
 
     let response = client
-        .get(format!("{}/sitemap.xml", &address))
+        .get(format!("{}/sitemap.xml", address))
         .send()
         .await
         .expect("Failed to execute request.");
@@ -117,7 +130,7 @@ async fn head_requests_work() {
 
     for page in pages {
         let response = client
-            .head(format!("{}{}", &address, page))
+            .head(format!("{}{}", address, page))
             .send()
             .await
             .unwrap_or_else(|_| panic!("HEAD request failed for {}", page));

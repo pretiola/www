@@ -91,13 +91,24 @@ pub fn render_form(
     ctx.insert("form", &form);
     ctx.insert("errors", &errors);
     ctx.insert("kind", kind(page).unwrap());
-    let title = if page == "contribute" {
-        "Contribute your experience"
+    // A form opened before the volunteer page changed may need a correction.
+    ctx.insert(
+        "earlier_role",
+        &(page == "contribute" && matches!(form.mode.as_str(), "donor" | "ministry")),
+    );
+    let (title, description) = if page == "contribute" {
+        (
+            "Volunteer",
+            "Share a skill, mentor a volunteer or learn with a mentor while helping parishes and charities.",
+        )
     } else {
-        "For ministries"
+        (
+            "Request help for your ministry",
+            "Ask Pretiola for help with your ministry’s website, fundraising or donor updates, or request a parish talk about AI and Catholic teaching.",
+        )
     };
     ctx.insert("title", title);
-    ctx.insert("description", title);
+    ctx.insert("description", description);
     match tera.render(&format!("{page}.html"), &ctx) {
         Ok(html) => HttpResponse::build(status)
             .content_type("text/html; charset=utf-8")
@@ -163,13 +174,18 @@ pub async fn submit(
     };
     let network = network(&req, &cfg);
     let Ok(mut form) = body.map(|f| f.into_inner()) else {
-        return HttpResponse::BadRequest().content_type("text/html; charset=utf-8").body("<h1>We could not read this form</h1><p>The request may be too large or incorrectly formatted. Use your browser’s Back button to keep your text and shorten it, or email contact@pretiola.org.</p>");
+        return HttpResponse::BadRequest()
+            .content_type("text/html; charset=utf-8")
+            .body("<h1>We couldn’t read your message</h1><p>Use your browser’s Back button to check the form and try again. You can also email contact@pretiola.org.</p>");
     };
     form.normalize();
     let mut errors = BTreeMap::new();
     let mut status = StatusCode::UNPROCESSABLE_ENTITY;
     if !store.allow_attempt(&network, now()) {
-        errors.insert("form".into(),"Too many attempts from this connection. Your text is below. Wait ten minutes before trying again, or email contact@pretiola.org.".into());
+        errors.insert(
+            "form".into(),
+            "Too many attempts from this connection. Please wait ten minutes or email contact@pretiola.org.".into(),
+        );
         status = StatusCode::TOO_MANY_REQUESTS;
     } else if req
         .headers()
@@ -186,7 +202,10 @@ pub async fn submit(
         );
         status = StatusCode::FORBIDDEN;
     } else if !store.check_token(&form.token, &session(&req), &kind, now()) {
-        errors.insert("form".into(),"Your form session expired or cookies were unavailable. Your text is preserved below. Allow the essential form cookie, then submit again.".into());
+        errors.insert(
+            "form".into(),
+            "This form expired or your browser blocked the essential form cookie. Allow that cookie and try again, or email contact@pretiola.org.".into(),
+        );
         status = StatusCode::FORBIDDEN;
     } else {
         errors = form.validate(&kind);
@@ -213,7 +232,12 @@ pub async fn submit(
             if !limited {
                 log::error!("Inquiry could not be saved; inspect storage health and capacity");
             }
-            errors.insert("form".into(),if limited {"We have reached a submission limit. Your text is preserved below. Please try later or email contact@pretiola.org."} else {"We could not save your inquiry. Your text is preserved below. Please retry later or email contact@pretiola.org."}.into());
+            let message = if limited {
+                "We’ve reached a submission limit. Please try again later or email contact@pretiola.org."
+            } else {
+                "We couldn’t save your message. Please try again later or email contact@pretiola.org."
+            };
+            errors.insert("form".into(), message.into());
             render_form(
                 &req,
                 &tera,
@@ -252,11 +276,23 @@ pub async fn received(
             .body("No submission confirmation is available at this address.");
     }
     let mut ctx = context("received", &cfg);
-    ctx.insert("title", "Your inquiry is saved");
-    ctx.insert("description", "Inquiry confirmation");
+    ctx.insert("title", "We’ve received your message");
+    ctx.insert(
+        "description",
+        "Confirmation and reference number for your message to Pretiola.",
+    );
     ctx.insert(
         "reference",
         query.receipt.as_ref().unwrap().split('.').next().unwrap(),
     );
-    match tera.render("received.html",&ctx){Ok(html)=>HttpResponse::Ok().insert_header(("Cache-Control","no-store")).insert_header(("X-Robots-Tag","noindex, nofollow")).content_type("text/html; charset=utf-8").body(html),Err(_)=>HttpResponse::InternalServerError().body("Your inquiry was saved, but confirmation is unavailable. Please contact contact@pretiola.org.")}
+    match tera.render("received.html", &ctx) {
+        Ok(html) => HttpResponse::Ok()
+            .insert_header(("Cache-Control", "no-store"))
+            .insert_header(("X-Robots-Tag", "noindex, nofollow"))
+            .content_type("text/html; charset=utf-8")
+            .body(html),
+        Err(_) => HttpResponse::InternalServerError().body(
+            "We saved your message but couldn’t show your reference. Please email contact@pretiola.org.",
+        ),
+    }
 }

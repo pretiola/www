@@ -3,18 +3,19 @@
 {% block content %}
 <section class="page-intro wrap">
   <h1>Request help for your ministry</h1>
-  <p class="lede">Tell us who you serve and what you want to accomplish. We welcome requests for help with websites, fundraising, project planning and parish education.</p>
-  <a class="form-jump text-link" href="#introduction">Go to the ministry form</a>
+  <p class="lede">Tell us who you serve and what you’d like to accomplish. A few sentences are enough. You don’t need a proposal or financial records.</p>
+  <a class="form-jump text-link" href="#introduction">Go to the request form</a>
 </section>
 <section class="wrap form-layout">
   <aside class="form-aside">
-    <h2>How we can help</h2>
-    <p>For the <a href="/#binzi">Sr. Dolores Foundation</a> in Binzi, Uganda, we help maintain the website, explain how to donate and prepare updates for supporters. A request might start with a single issue, such as donors having trouble finding bank transfer instructions on a phone.</p>
-    <p>Parishes can also request a <a href="/#faith-education">faith education talk</a>. Tell us who will attend, what questions they have and when you hope to meet.</p>
-    <h3>How we review requests</h3>
-    <p>A brief description is enough. You do not need a proposal or financial records. We review the request against the time and expertise available. If we can help, we agree with you on the work, the schedule and who will be responsible. Your ministry directs the project and makes the final decisions.</p>
-    <p><a href="/contribute.html">Volunteer your skills or support a project</a></p>
+    <h2>What can you ask for?</h2>
+    <p>You might need help making donation instructions easier to find on a phone, planning a fundraising appeal or writing an update for supporters. You can also invite us to lead a <a href="/#faith-education">parish discussion about AI and Catholic teaching</a>.</p>
+    <h3>What happens next?</h3>
+    <p>We check whether our volunteers have the time and skills to help. If so, we agree on who will do what and by when. Your ministry makes the final decisions.</p>
   </aside>
-  <div class="form-panel" id="introduction"><h2>Ministry inquiry</h2>{% include "inquiry_form.html" %}</div>
+  <div class="form-panel" id="introduction">
+    <h2>Tell us about your ministry</h2>
+    {% include "inquiry_form.html" %}
+  </div>
 </section>
 {% endblock content %}

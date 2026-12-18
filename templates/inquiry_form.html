@@ -1,54 +1,57 @@
 {% import "form_fields.html" as fields %}
 {% if errors | length > 0 %}
 <div class="error-summary" role="alert" tabindex="-1" autofocus>
-  <h2>Please check your inquiry</h2>
+  <h2>Please check your {% if kind == 'ministry' %}request{% elif earlier_role %}message{% else %}introduction{% endif %}</h2>
   <ul>{% for field,error in errors %}<li>{% if field != 'form' %}<a href="#{{ field }}">{{ error }}</a>{% else %}{{ error }}{% endif %}</li>{% endfor %}</ul>
   <p>Your text is still in the form below.</p>
 </div>
 {% endif %}
 <form method="post" action="/inquiries/{{ kind }}" class="inquiry-form">
   <input type="hidden" name="token" value="{{ form.token }}">
-  {% if kind == 'ministry' %}{{ fields::input(name="organization",label="Ministry or organization",form=form,errors=errors,required=true,max=160,autocomplete="organization") }}{% endif %}
-  <div class="field-pair">
-    {{ fields::input(name="name",label="Your name",form=form,errors=errors,required=true,max=120,autocomplete="name") }}
-    {{ fields::input(name="email",label="Reply email",form=form,errors=errors,required=true,type="email",max=254,autocomplete="email") }}
-  </div>
+  <p class="field-hint">{% if form.availability or form.timezone or form.interests or form.referral %}All fields are required unless marked optional.{% else %}All fields are required.{% endif %}</p>
   {% if kind == 'ministry' %}
-    {{ fields::input(name="country",label="Country where you work",form=form,errors=errors,required=true,max=120,autocomplete="country-name") }}
-  {% else %}
+    {{ fields::input(name="organization",label="Ministry or organization",form=form,errors=errors,max=160,autocomplete="organization") }}
+    {{ fields::input(name="country",label="Country where your ministry works",form=form,errors=errors,max=120,autocomplete="country-name") }}
+  {% endif %}
+  <div class="field-pair">
+    {{ fields::input(name="name",label="Your name",form=form,errors=errors,max=120,autocomplete="name") }}
+    {{ fields::input(name="email",label="Your email address",form=form,errors=errors,type="email",max=254,autocomplete="email") }}
+  </div>
+  {% if kind == 'contributor' %}
   <div class="field">
-    <label for="mode">How would you like to contribute? <span class="required">(required)</span></label>
+    <label for="mode">{% if earlier_role %}What is your message about?{% else %}How would you like to volunteer?{% endif %}</label>
     <select id="mode" name="mode" required {% if errors.mode is defined %}aria-invalid="true" aria-describedby="error-mode"{% endif %}>
-      <option value="">Choose a role</option>
-      <option value="professional" {% if form.mode == 'professional' %}selected{% endif %}>Volunteer my skills</option>
-      <option value="mentoring" {% if form.mode == 'mentoring' %}selected{% endif %}>Mentor a volunteer</option>
-      <option value="learning" {% if form.mode == 'learning' %}selected{% endif %}>Apprentice (local/remote) *NEW*</option>
-      <option value="donor" {% if form.mode == 'donor' %}selected{% endif %}>Support a project as a donor</option>
-      <option value="ministry" {% if form.mode == 'ministry' %}selected{% endif %}>Find help for my ministry</option>
+      <option value="">Choose one</option>
+      <option value="professional"{% if form.mode == 'professional' %} selected{% endif %}>Share a skill</option>
+      <option value="mentoring"{% if form.mode == 'mentoring' %} selected{% endif %}>Mentor a volunteer</option>
+      <option value="learning"{% if form.mode == 'learning' %} selected{% endif %}>Learn with a mentor</option>
+      {% if form.mode == 'donor' %}<option value="donor" selected>Giving to a project</option>{% endif %}
+      {% if form.mode == 'ministry' %}<option value="ministry" selected>Help for my ministry</option>{% endif %}
     </select>
-    <p class="field-hint">For a project request, use the <a href="/for_ministries.html">ministry form</a>. This form does not collect payments.</p>
     {% if errors.mode is defined %}<p id="error-mode" class="field-error">{{ errors.mode }}</p>{% endif %}
   </div>
   {% endif %}
   <div class="field">
-    <label for="message">{% if kind == 'ministry' %}What would you like help with?{% else %}What would you like to contribute or learn?{% endif %} <span class="required">(required)</span></label>
-    <p id="message-hint" class="field-hint">{% if kind == 'ministry' %}Describe your project or the talk you would like to host. Include any dates we should know about.{% else %}For example, “I can spend two hours each month testing websites on my phone.” If you represent a ministry, include its name and your request.{% endif %} Up to 2,000 characters. Please leave out confidential or sensitive information.</p>
+    <label for="message">{% if kind == 'ministry' %}What would you like help with?{% elif earlier_role %}Your message{% else %}What would you like to share or learn?{% endif %}</label>
+    <p id="message-hint" class="field-hint">{% if kind == 'ministry' %}Describe the problem and what you’d like to change. Include any important dates. For a parish talk, tell us who will attend, what questions they have and when you hope to meet. {% elif not earlier_role %}For example, “I can spend two hours a month testing websites on my phone.” {% endif %}Up to 2,000 characters. Please leave out sensitive information.</p>
     <textarea id="message" name="message" rows="7" maxlength="2000" required aria-describedby="message-hint{% if errors.message is defined %} error-message{% endif %}" {% if errors.message is defined %}aria-invalid="true"{% endif %}>{{ form.message }}</textarea>
     {% if errors.message is defined %}<p id="error-message" class="field-error">{{ errors.message }}</p>{% endif %}
   </div>
-  {% if kind == 'contributor' %}
-  <div class="field-pair">
-    {{ fields::input(name="availability",label="Time you can give",form=form,errors=errors) }}
-    {{ fields::input(name="timezone",label="Time zone",form=form,errors=errors) }}
-  </div>
-  {{ fields::input(name="interests",label="Particular interests",form=form,errors=errors) }}
-  {% endif %}
-  {{ fields::input(name="referral",label="How did you hear about Pretiola?",form=form,errors=errors) }}
+  {# Let readers correct any answers they already supplied on the previous form. #}
+  {% if form.availability %}{{ fields::input(name="availability",label="Time you can give",form=form,errors=errors,required=false) }}{% endif %}
+  {% if form.timezone %}{{ fields::input(name="timezone",label="Time zone",form=form,errors=errors,required=false) }}{% endif %}
+  {% if form.interests %}{{ fields::input(name="interests",label="Particular interests",form=form,errors=errors,required=false) }}{% endif %}
+  {% if form.referral %}{{ fields::input(name="referral",label="How did you hear about Pretiola?",form=form,errors=errors,required=false) }}{% endif %}
   <div class="field consent-field">
-    <label for="consent"><input type="checkbox" id="consent" name="consent" value="yes" required {% if form.consent == 'yes' %}checked{% endif %} {% if errors.consent is defined %}aria-invalid="true" aria-describedby="error-consent"{% endif %}> <span>{% if kind == 'ministry' %}I am authorized to contact Pretiola on behalf of this ministry, and {% endif %}I agree to be contacted about this inquiry. <span class="required">(required)</span></span></label>
+    <label for="consent"><input type="checkbox" id="consent" name="consent" value="yes" required {% if form.consent == 'yes' %}checked{% endif %} {% if errors.consent is defined %}aria-invalid="true" aria-describedby="error-consent"{% endif %}> <span>{% if kind == 'ministry' %}I’m authorized to contact Pretiola on behalf of this ministry and agree to be contacted about this request.{% elif earlier_role %}I agree to be contacted about this message.{% else %}I agree to be contacted about my interest in volunteering.{% endif %}</span></label>
     {% if errors.consent is defined %}<p id="error-consent" class="field-error">{{ errors.consent }}</p>{% endif %}
   </div>
-  <p class="form-notice">We use these details to review and reply to your inquiry. Please do not send identity documents, credentials or private information about others. <a href="/privacy.html">How we handle your information</a>.</p>
-  <button type="submit" class="button">{% if kind == 'ministry' %}Send a ministry inquiry{% else %}Send an introduction{% endif %} </button>
-  <p class="field-hint">Submitting this form does not commit you to a project or guarantee a placement. Prefer email? <a href="mailto:contact@pretiola.org">contact@pretiola.org</a></p>
+  <p class="form-notice">We use your details to review your message and reply. Please don’t send passwords, payment details, identity documents or private information about anyone else. <a href="/privacy.html">How we use your information</a></p>
+  {% if kind == 'ministry' %}
+    <p class="field-hint">Sending a request doesn’t commit your ministry to a project or guarantee that we can help.</p>
+  {% elif not earlier_role %}
+    <p class="field-hint">Sending an introduction doesn’t commit you to a project or guarantee a placement.</p>
+  {% endif %}
+  <button type="submit" class="button">{% if kind == 'ministry' %}Send my request{% elif earlier_role %}Send my message{% else %}Send my introduction{% endif %}</button>
+  <p class="field-hint">Prefer email? Write to <a href="mailto:contact@pretiola.org">contact@pretiola.org</a>.</p>
 </form>

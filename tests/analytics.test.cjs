@@ -66,7 +66,7 @@ test('advertising features require separate all consent; withdrawal disables and
 });
 test('local previews, inquiry forms and receipt pages never load Google', () => {
   for (const options of [{ production: false }, { path: '/contribute.html' }, { path: '/contact.html' },
-    { path: '/ministry.html' }, { path: '/inquiry/private-receipt' }, { path: '/unknown' }]) {
+    { path: '/for_ministries.html' }, { path: '/inquiries/received' }, { path: '/inquiry/private-receipt' }, { path: '/unknown' }]) {
     const app = boot({ ...options, choice: 'all' });
     assert.equal(app.scripts.length, 0, JSON.stringify(options));
     assert.equal(app.calls().some(c => c[0] === 'config' || c[0] === 'event'), false);

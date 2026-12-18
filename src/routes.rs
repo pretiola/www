@@ -19,11 +19,24 @@ pub fn context(page: &str, cfg: &SiteConfig) -> tera::Context {
             }
         ),
     );
-    ctx.insert("title", "Pretiola");
-    ctx.insert(
-        "description",
-        "Practical expertise in service of charitable missions.",
-    );
+    // Inquiry pages supply their own title and description in forms.rs.
+    let (title, description) = match page {
+        "index" => (
+            "Lay Catholics serving parishes and charities",
+            "Pretiola helps ministries build websites, raise funds across borders and report back to donors. We also lead parish discussions on AI and Catholic teaching.",
+        ),
+        "privacy" => (
+            "Privacy Policy",
+            "See who receives your inquiry, how long we keep it, how to request deletion and how to change your cookie choices.",
+        ),
+        "terms" => (
+            "Terms of Use",
+            "Read about requesting help, volunteering and giving, Pretiola’s relationship to the Church and the terms for using this website.",
+        ),
+        _ => return ctx,
+    };
+    ctx.insert("title", title);
+    ctx.insert("description", description);
     ctx
 }
 pub async fn index(tera: web::Data<Tera>, cfg: web::Data<SiteConfig>) -> HttpResponse {

@@ -1,20 +1,30 @@
 {% extends "base.html" %}
-{% block title %}Terms of Use | Pretiola{% endblock title %}
 {% block content %}
-<section class="wrap page-intro narrow"><h1>Terms of Use</h1><p class="lede">Last updated: 13 December 2026</p></section>
+<section class="wrap page-intro narrow"><h1>Terms of Use</h1><p class="lede">Last updated <time datetime="2026-12-18">18 December 2026</time></p></section>
 <article class="wrap narrow policy-content">
 {% if local_preview %}<p class="review-note"><strong>Draft for local review.</strong> The legal operator, applicable jurisdiction and final legal wording must be confirmed before publication.</p>{% endif %}
+<nav class="policy-links" aria-label="Key sections of the terms">
+  <ul>
+    <li><a href="#participation">Inquiries and participation</a></li>
+    <li><a href="#canonical-declaration">Canonical and organizational status</a></li>
+  </ul>
+</nav>
 <h2>Scope</h2>
 <p>These Terms of Use govern your use of the Pretiola Initiative website and its inquiry forms. By using the website, you agree to these terms. If you do not agree, please discontinue use of the website.</p>
-<h2>Canonical and organizational status</h2>
-<p>Pretiola is a private <em>de facto</em> association of lay Catholics. Its founding members direct its activities under its own statutes, exercising the right to associate for charitable purposes recognized by <a href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html#TITLE_I.">Canon 215 of the Code of Canon Law</a>.</p>
-<p>Pretiola does not claim the name “Catholic” under <a href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html#COMMON_NORMS">Canon 300</a>. It is not an official body of the Holy See, the Roman Curia or any diocese. References to religious organizations do not imply their endorsement.</p>
+<h2 id="participation" tabindex="-1">Inquiries and participation</h2>
+<h3>Requests and agreements</h3>
+<p>An inquiry starts a conversation. It does not create an employment, volunteer, advisory or other service agreement. We cannot guarantee a response within a particular period, a placement, funding or the availability of a project.</p>
+<p>Any engagement requires a separate agreement covering the scope of work, responsibilities, supervision, time commitment and any expenses or compensation.</p>
+<h3>Volunteering and learning with a mentor</h3>
+<p>When you ask to learn with a mentor, you’re expressing interest in a volunteer role. An apprenticeship with Pretiola does not constitute an offer of employment, accredited education or a qualification.</p>
+<h3>Donor questions</h3>
+<p>Our forms do not take payments. A donor inquiry does not transfer funds or establish whether a gift is tax-deductible.</p>
+<h2 id="canonical-declaration" tabindex="-1">Canonical and organizational status</h2>
+<p>Pretiola is a private <em lang="la">de facto</em> association of lay Catholics. Its founding members direct its activities under its own statutes. <a href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html#TITLE_I.">Canon 215 of the Code of Canon Law</a> recognizes the right of the faithful to form and lead associations for charitable purposes.</p>
+<p>Pretiola is independent of the Holy See, the Roman Curia and every diocese. Under <a href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html#COMMON_NORMS">Canon 300</a>, an association needs the consent of the competent Church authority to use the name “Catholic.” Pretiola does not claim that designation. References to religious organizations do not imply their endorsement.</p>
 <h2>Website information</h2>
 <p>The website provides general information about Pretiola and ways to express interest in its activities. Content may be updated or withdrawn without notice. We seek to keep information accurate but do not guarantee that it is complete, current or suitable for a particular purpose.</p>
 <p>Website content does not constitute legal, financial or other regulated professional advice.</p>
-<h2>Inquiries and participation</h2>
-<p>Submitting an inquiry does not create an employment, volunteer, advisory or other service agreement. It does not guarantee a response within a particular period, a placement, funding or the availability of a project.</p>
-<p>Any engagement requires a separate agreement covering its scope, responsibilities, supervision, time commitment and any expenses or compensation. Apprentice opportunities are volunteer expressions of interest and do not constitute an offer of employment, accredited education or a qualification. Donor inquiries do not process a payment or establish tax-deductibility.</p>
 <h2>Acceptable use</h2>
 <p>You must use the website lawfully and provide information you are authorized to share. You must not submit spam or malicious content, impersonate another person, infringe another person’s rights, attempt unauthorized access, bypass security controls, or disrupt the website.</p>
 <p>We may reject submissions or restrict access where reasonably necessary to address misuse or protect the website.</p>
@@ -32,6 +42,6 @@
 <h2>Changes to these terms</h2>
 <p>We may revise these terms by publishing an updated version on this page. The date above identifies the latest revision. Separate engagement agreements are not amended by changes to these website terms.</p>
 <h2>Contact</h2>
-<p>For questions about these terms, contact <a href="mailto:contact@pretiola.org">contact@pretiola.org</a>.</p>
+<p>For questions about these terms, email <a href="mailto:contact@pretiola.org">contact@pretiola.org</a>.</p>
 </article>
 {% endblock content %}

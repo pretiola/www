@@ -1,144 +1,131 @@
 {% extends "base.html" %}
-{% block title %}Pretiola | Technology, fundraising and education for Catholic ministries{% endblock title %}
-{% block description %}Pretiola is an independent initiative of lay Catholics helping ministries build websites, raise funds, report on local projects and teach about technology and faith.{% endblock description %}
 {% block content %}
-<section id="home" class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>Technology and fundraising for <em>Catholic ministries</em></h1>
-      <p class="hero-description">Pretiola brings lay Catholics together to help parishes and charities build websites, raise funds across borders and report back to the people who give.</p>
-      <p>We help the <a href="#binzi">Sr. Dolores Foundation</a> raise funds for a farming project for 60 families in Uganda. In Ontario, we teach <a href="#faith-education">parish groups about AI</a> and how Catholic teaching can guide its use.</p>
-      <div class="hero-actions">
-        <a class="button" href="/contribute.html">Volunteer or give</a>
-        <a class="text-link" href="/for_ministries.html">Get ministry help</a>
+<div class="home-layout">
+  <section id="home" class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Lay Catholics serving <em>parishes and charities</em></h1>
+        <p class="hero-description">We help ministries build websites, raise funds across borders and tell donors how their gifts are used. We also lead parish conversations about artificial intelligence and Catholic teaching.</p>
+        <a class="button" href="#poc">See our work <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <figure class="hero-art">
-      <div class="art-frame mhri-frame"><div class="mhri-window" id="mhri-artwork"><img src="/static/mhri/art/le-bon-pasteur.png" alt="The Good Shepherd: Christ carrying a sheep across his shoulders, holding a staff in a wooded landscape" width="798" height="1260"></div></div>
-      <figcaption>Le Bon Pasteur · The Good Shepherd</figcaption>
-    </figure>
-  </div>
-</section>
-<section id="about" class="about-section section-space" aria-label="About Pretiola">
-  <div class="wrap about-layout">
+  </section>
+
+  <section id="poc" class="work-section" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title" class="sr-only">Our work</h2>
+      <div class="work-intro">
+        <div>
+          <p class="eyebrow">Binzi, Uganda</p>
+          <h3>Helping donors give from abroad</h3>
+          <p>We helped the Sr. Dolores Foundation make its website easier to use on a phone and clarify how supporters abroad can give.</p>
+          <a href="#binzi">Read about the work in Binzi</a>
+        </div>
+        <div>
+          <p class="eyebrow">King City, Ontario</p>
+          <h3>When should we trust an AI answer?</h3>
+          <p>At Sacred Heart Parish, we explored why an AI answer can sound right and still be wrong, and who is responsible when we rely on it.</p>
+          <a href="#faith-education">Explore the two parish talks</a>
+        </div>
+      </div>
+
+      <article id="binzi" class="work-story" aria-labelledby="binzi-title">
+        <div>
+          <h3 id="binzi-title">The Piglet Project</h3>
+          <p>Fr. Emmanuel Kasibante and the community in Binzi, Uganda, lead the project. Their <a href="https://srdolores-foundation.it/project.html">plan for 60 families</a> is to give each family five piglets to raise for income.</p>
+          <p>The Sr. Dolores Foundation estimates that <strong>five piglets would cost €200</strong>. Feed and veterinary care cost extra.</p>
+          <p>The foundation’s <a href="https://srdolores-foundation.it/updates.html">March 2026 update</a> describes our work on its website and donation instructions.</p>
+          <a class="text-link" href="https://srdolores-foundation.it/get_involved.html#donation-information">See the foundation’s budget and giving instructions</a>
+        </div>
+        <figure class="piglet-figure">
+          <img src="/pictures/piglet-growth.png" alt="Three piglets beside an adult pig" width="1134" height="526" loading="lazy">
+          <figcaption>Illustration of young and adult pigs.</figcaption>
+        </figure>
+      </article>
+
+      <article id="faith-education" class="work-story" aria-labelledby="faith-education-title">
+        <div>
+          <h3 id="faith-education-title">The Artificial Intelligence Revolution</h3>
+          <p>Jourdain-Alexander Casale led this two-part series on artificial intelligence and Catholic teaching at Sacred Heart Parish in King City, Ontario.</p>
+          <h4>Part 1. Why can an answer sound right and still be wrong?</h4>
+          <p>On <time datetime="2026-01-17">17 January 2026</time>, we looked at how machines learn and why they make mistakes. <a href="https://x.com/headertag/status/2014157565576315249">Watch Part 1 on X</a> or <a href="https://www.slideshare.net/slideshow/the-artificial-intelligence-revolution-part-1/285439125">view the slides</a>.</p>
+          <h4 id="faith-event-title">Part 2. Who takes responsibility when we rely on AI to make a decision?</h4>
+          <p>On <time datetime="2026-11-28">28 November 2026</time>, we explored human dignity, privacy and personal judgment through the <a href="https://www.romecall.org/the-call/">Rome Call for AI Ethics</a> and <a href="https://mhri.net/magnifica-humanitas-one-page.pdf">excerpts from <em>Magnifica Humanitas</em> (PDF)</a>.</p>
+        </div>
+        <div class="faith-event">
+          <figure>
+            <div class="faith-video" id="part-two-video" hidden></div>
+            <figcaption>Part 2 with Jourdain-Alexander Casale at Sacred Heart Parish, King City, Ontario.</figcaption>
+          </figure>
+          <p><a href="https://youtu.be/LnLBxuHEbhM">Watch Part 2 on YouTube</a></p>
+        </div>
+        <div class="parish-inquiry">
+          <p>Interested in hosting a talk? Tell us who might attend, what they’d like to ask and when you hope to meet.</p>
+          <a class="text-link" href="/for_ministries.html#introduction">Request a parish talk</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="advisory" class="wrap section-space advisory-layout">
     <div>
-      <h2 id="our-story">How Pretiola began</h2>
-      <p>For Jourdain-Alexander Casale, Pretiola was several years in the making. He wanted to put his experience in technology at the service of his Catholic faith. The turning point came when he began working with Fr. Emmanuel Kasibante and the <a href="#binzi">Sr. Dolores Foundation in Binzi, Uganda</a>.</p>
-      <p>He helped the foundation explain how to give from abroad and share news from Binzi with donors. Pretiola gave that work a name and opened it to others who wanted to contribute their skills.</p>
+      <h2>How we help</h2>
+      <p><strong>Websites and donations.</strong> We follow the steps a donor takes on a phone, from finding your project to making a gift. We help you fix confusing instructions and keep the page up to date.</p>
+      <p><strong>Fundraising and reporting.</strong> We help you write appeals, decide who will track spending and share updates with donors. We ask permission before sharing anyone’s story or photograph.</p>
+      <p><strong>Parish education.</strong> We lead discussions about AI, human dignity and privacy. Tell us what questions your parishioners are asking.</p>
     </div>
-    <div>
-      <h2 id="our-name">Why a pretzel?</h2>
-      <p>Our name comes from an old legend about a monk who shaped dough to resemble arms folded in prayer. He baked these little pretzels for children who learned their prayers and called them <em lang="la">pretiola</em>, or “little rewards.”</p>
-      <p>The connection to <a href="https://srdolores-foundation.it/who_we_are.html">Sister Dolores Engelhardt</a> took us by surprise. She was born in Forst, Bavaria, where pretzels are part of everyday life. Like the monk in the story, she found a way to encourage children. Hers was music.</p>
-    </div>
-    <div>
-      <h2>Our Catholic faith</h2>
-      <p>Pretiola is an independent initiative of lay Catholics. We draw on the <em>Catechism of the Catholic Church</em>, which calls us to live out our faith in daily work and public life (<a href="https://www.vatican.va/archive/ENG0015/__P2A.HTM">CCC 898–900</a>). It counts teaching and giving counsel among the spiritual works of mercy, and feeding the hungry among the corporal works (<a href="https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_7/vi_love_for_the_poor.html">CCC 2447</a>). Our parish teaching and our support for farming families in Binzi follow from that understanding of charity.</p>
-      <h3 id="canonical-declaration">Canonical declaration</h3>
-      <p>Pretiola operates as a private <em>de facto</em> association directed by its founding members under its own statutes. <a href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html#TITLE_I.">Canon 215 of the Code of Canon Law</a> recognizes the right of the faithful to form and lead associations for charitable purposes.</p>
-      <p>Pretiola is independent of the Holy See, the Roman Curia and every diocese. Under <a href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html#COMMON_NORMS">Canon 300</a>, an association needs the consent of the competent Church authority to use the name “Catholic.” Pretiola does not claim that designation.</p>
-    </div>
-    <article class="founder-profile" id="advisor" aria-labelledby="advisor-name">
-      <header class="profile-heading">
-        <img src="/pictures/optimized/jourdain_400w.jpg" alt="" width="160" height="160" loading="lazy">
-        <div>
-          <p class="eyebrow">Advisor</p>
-          <h2 id="advisor-name">Jourdain-Alexander Casale</h2>
-        </div>
-      </header>
-      <p>Jourdain-Alexander Casale has spent more than two decades building digital marketplaces as a technologist and executive. He designed Hewlett-Packard’s global business-to-business platform and helped start Casale Media, now Index Exchange. There he was an early advocate for header bidding, a way for publishers to invite multiple buyers to bid for advertising space at the same time.</p>
-      <p>As Vice President of Product Management at Index Exchange, he has worked on systems analysis, platform modernization and the use of AI agents to improve day-to-day operations.</p>
-      <p>His faith in God, love of family and commitment to peace and freedom inform his work through Pretiola. He advises ministries on technology and fundraising, teaches parish groups about AI and organizes opportunities for experienced volunteers to mentor apprentices.</p>
-      <div class="founder-links">
-        <a href="https://x.com/headertag" aria-label="X / Twitter" title="X / Twitter"><svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="social-label">X / Twitter</span></a>
-        <a href="https://www.linkedin.com/in/jourdain-alexander-casale" aria-label="LinkedIn" title="LinkedIn"><svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg><span class="social-label">LinkedIn</span></a>
-        <a href="https://github.com/headertag" aria-label="GitHub" title="GitHub"><svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg><span class="social-label">GitHub</span></a>
-        <a href="https://instagram.com/headertag" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="social-label">Instagram</span></a>
-      </div>
-    </article>
-  </div>
-</section>
-<section id="advisory" class="wrap section-space advisory-layout">
-  <div>
-    <h2>How we help ministries</h2>
-    <p><strong>Websites and donations.</strong> We review how visitors find a project, contact its organizers and make a gift. We help ministries choose a hosting provider, maintain their sites and explain bank transfers and digital payments to supporters in other countries.</p>
-    <p><strong>Planning and reporting.</strong> We help a parish committee or community association agree on who can authorize spending, who keeps records and how donors will learn what happened. We help prepare appeals, interviews and reports, seeking permission before sharing anyone’s story or photograph.</p>
-    <a class="text-link" href="/for_ministries.html">Tell us what your ministry needs</a>
-  </div>
-  <div id="how-we-work">
-    <h2>How we work together</h2>
-    <p>The ministry identifies a need and chooses a local coordinator. We match the request with the skills and time volunteers can offer. Before work begins, we agree on a manageable scope, a deadline and who will review the result.</p>
-    <p>For example, an apprentice might test a donation page on several devices while an experienced developer reviews the findings. The ministry decides which changes to make. Together we check that the page works and that the local team can update it.</p>
-    <a class="text-link" href="/contribute.html">Volunteer, mentor or support a project</a>
-  </div>
-</section>
-<section id="poc" class="project-section" aria-labelledby="work-title">
-  <h2 class="wrap" id="work-title">Our work</h2>
-  <article id="binzi" class="project-feature" aria-labelledby="binzi-title">
-    <a class="project-mark" href="https://srdolores-foundation.it/" aria-label="Visit the Sr. Dolores Foundation in Binzi, Uganda">
-      <span>Binzi, Uganda</span>
-      <span>Supporting the Sr. Dolores Foundation</span>
-    </a>
-    <div class="project-copy">
-      <div class="project-story">
-        <div>
-          <h3 id="binzi-title">The Sr. Dolores Foundation</h3>
-          <p>For more than 50 years, <a href="https://srdolores-foundation.it/who_we_are.html">Sister Dolores Engelhardt</a> taught music to children in Eshowe, South Africa. Fr. Emmanuel Kasibante remembers the encouragement she gave him on his way to the priesthood. Her family and friends carry on her work by supporting families in Binzi, Uganda.</p>
-          <p>Fr. Emmanuel and the community lead the work in Binzi. Their priorities include safe water, home repairs, school supplies, sanitary products and pastoral care. Families also grow bananas and coffee for food and income.</p>
-        </div>
-        <div>
-          <h3>Pretiola’s role</h3>
-          <p>Our work with Fr. Emmanuel is <a href="#our-story">how Pretiola began</a>. We helped the foundation move its site to new hosting, improve cross-platform navigation and photo galleries, and explain its bank and digital payment options. Since July 2026, donors have been able to <a href="https://srdolores-foundation.it/get_involved.html#pay-crypto">track transfers of EURC</a>, a digital currency tied to the euro, on the Ethereum network.</p>
-          <p>We help plan projects, write fundraising appeals and prepare interviews and photographs with permission. The foundation’s <a href="https://srdolores-foundation.it/updates.html">project updates</a> draw on its quarterly reports. The public ledger records transfers, while local reporting documents how funds are spent and what families receive.</p>
-        </div>
-      </div>
-      <div class="foundation-goals">
-        <div>
-          <h3>The foundation’s goals in Binzi</h3>
-          <p>The <a href="https://srdolores-foundation.it/project.html">Piglet Project</a> aims to provide <strong>five piglets to each of 60 families</strong>, a target of 300 piglets, along with feed, veterinary supplies and training. Families would prepare shelters and care for the animals, developing farming skills and a source of income for food, schooling and health care.</p>
-          <p>The foundation estimates that €200 would cover five piglets for one household. Feed and veterinary care cost extra. Its longer-term plans include a “Pass on the Gift” program for sharing livestock and seeds with other families.</p>
-          <p class="give-direct"><a class="button" href="https://srdolores-foundation.it/get_involved.html">Give directly to the foundation</a></p>
-        </div>
-        <figure class="piglet-figure"><img src="/pictures/piglet-growth.png" alt="Black-and-white illustration of three piglets and an adult pig" width="1134" height="526" loading="lazy"></figure>
-      </div>
-    </div>
-  </article>
-  <article id="faith-education" class="project-feature faith-education" aria-labelledby="faith-education-title">
-    <a class="project-mark faith-mark" href="#faith-event-title" aria-label="Faith education — watch the Part 2 recording">
-      <span>Faith education</span>
-      <span>Tutorials, research, lectures, presentations and discussion</span>
-    </a>
-    <div class="project-copy">
-      <div class="faith-series">
-        <h3 id="faith-education-title">Artificial intelligence and the Catholic faith</h3>
-        <p>At Sacred Heart Parish in King City, Ontario, Jourdain-Alexander Casale taught a two-part Adult Faith Education series, <em>The Artificial Intelligence Revolution</em>. In Part 1, on <time datetime="2026-01-17">January 17, 2026</time>, he explained how machines learn and why a convincing answer can still be wrong.</p>
-        <p>Part 2 examined who takes responsibility when people rely on AI to make decisions. The discussion drew on the <a href="https://www.romecall.org/the-call/">Rome Call for AI Ethics</a> and Pope Leo XIV’s encyclical <a href="https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"><em>Magnifica Humanitas</em></a>, with particular attention to human dignity, privacy and the need for independent judgment.</p>
-        <nav class="faith-resources" aria-label="Faith education recordings and resources">
-          <a href="https://x.com/headertag/status/2014157565576315249">Part 1 talk on X</a>
-          <a href="https://www.slideshare.net/slideshow/the-artificial-intelligence-revolution-part-1/285439125">Part 1 slides</a>
-          <a href="https://mhri.net/magnifica-humanitas-one-page.pdf">Magnifica Humanitas excerpts (PDF)</a>
-        </nav>
-        <p class="parish-inquiry"><a class="text-link" href="/for_ministries.html#introduction">Request a talk for your parish</a></p>
-      </div>
-      <aside class="faith-event" aria-labelledby="faith-event-title">
-        <h4 id="faith-event-title">The Artificial Intelligence Revolution: Part 2</h4>
-        <p>Sacred Heart Parish, King City · <time datetime="2026-11-28">November 28, 2026</time></p>
-        <div class="faith-video" id="part-two-video" hidden></div>
-        <p class="faith-video-link"><a class="text-link" href="https://youtu.be/LnLBxuHEbhM">Watch Part 2 on YouTube</a></p>
-      </aside>
-    </div>
-  </article>
-</section>
-<section id="contact" class="invitation section-space">
-  <div class="wrap">
-    <div id="ministry-intake">
-      <h2>Take the next step</h2>
-      <p>Tell us which skills you’d like to share or learn, or what your ministry needs. You can also write to <a href="mailto:contact@pretiola.org">contact@pretiola.org</a>.</p>
-    </div>
-    <div class="hero-actions">
-      <a class="button" href="/contribute.html">Volunteer or give</a>
+    <div id="how-we-work">
+      <h2>Who makes the decisions?</h2>
+      <p>Your ministry chooses a local coordinator and makes the final decisions. Together we agree on the task, the deadline and who will review the work.</p>
+      <p>A volunteer learning a new skill can work alongside an experienced mentor.</p>
       <a class="text-link" href="/for_ministries.html">Request help</a>
     </div>
+  </section>
+
+  <figure class="hero-art">
+    <div class="art-frame">
+      <div class="mhri-window" id="mhri-artwork"><img src="/static/mhri/art/le-bon-pasteur.png" alt="Christ carrying a sheep across his shoulders in a wooded landscape" width="798" height="1260"></div>
+    </div>
+    <figcaption><span lang="fr">Le Bon Pasteur</span> · The Good Shepherd</figcaption>
+  </figure>
+
+  <section id="about" class="about-section section-space" aria-labelledby="about-title">
+    <div class="wrap about-layout">
+      <div>
+        <h2 id="about-title">About Pretiola</h2>
+        <p>Our Catholic faith calls us to practise the <a href="https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_7/vi_love_for_the_poor.html">works of mercy</a>. We do this through teaching and by helping the Sr. Dolores Foundation raise funds for farming families in Binzi.</p>
+        <p id="canonical-declaration">Pretiola is independent of the Holy See, the Roman Curia and every diocese. Our <a href="/terms.html#canonical-declaration">Terms of Use explain our canonical status</a>.</p>
+      </div>
+      <div>
+        <h3 id="our-story">How we began</h3>
+        <figure class="origin-portrait">
+          <img src="/pictures/sr-dolores-foundation.webp" alt="A priest and a sister smiling together over a mug" width="1448" height="1086" loading="lazy">
+          <figcaption>Fr. Emmanuel Kasibante and Sister Dolores Engelhardt</figcaption>
+        </figure>
+        <p>Fr. Emmanuel remembers how <a href="https://srdolores-foundation.it/who_we_are.html">Sister Dolores</a>, a music teacher, encouraged him on his way to the priesthood. Her family and friends carry on her work through the Sr. Dolores Foundation.</p>
+        <p>Jourdain-Alexander Casale helped Fr. Emmanuel explain how to give from abroad and share news from Binzi. Pretiola grew from that partnership as a way for others to share their skills.</p>
+      </div>
+      <div class="name-story">
+        <h3 id="our-name"><img src="/pictures/pretzel-ornate.png" alt="" width="512" height="436" class="brand-pretzel"> Why a pretzel?</h3>
+        <p>A legend tells of a monk who shaped dough like arms folded in prayer. He gave the pretzels to children who learned their prayers and called them <em lang="la">pretiola</em>, or “little rewards.”</p>
+      </div>
+      <article class="founder-profile" id="advisor" aria-labelledby="advisor-name">
+        <img src="/pictures/optimized/jourdain_400w.jpg" alt="" width="160" height="160" loading="lazy">
+        <div>
+          <h3 id="advisor-name">Jourdain-Alexander Casale</h3>
+          <p>Jourdain-Alexander draws on more than 20 years in technology to advise ministries on websites and fundraising. He also teaches parish groups and connects volunteers with mentors.</p>
+          <a class="text-link" href="https://www.linkedin.com/in/jourdain-alexander-casale">View his LinkedIn profile</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+<section id="contact" class="invitation">
+  <div class="wrap" id="ministry-intake">
+    <h2>Get involved</h2>
+    <a href="/contribute.html">Volunteer</a>
+    <a href="/for_ministries.html">Request help</a>
+    <a href="https://srdolores-foundation.it/get_involved.html#donation-information">Support the Piglet Project<span class="sr-only"> through the Sr. Dolores Foundation</span></a>
   </div>
 </section>
 <script src="/static/js/mhri-embed.js?v=20260920-scroll-clouds" defer></script>

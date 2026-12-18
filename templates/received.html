@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="wrap page-intro narrow">
-  <h1>Thank you for getting in touch</h1>
-  <p class="lede">Your inquiry has been saved. Keep your reference number in case you need to contact us. If we can help, we’ll reply by email to discuss the next steps before you commit to anything.</p>
-  {% if local_preview %}<p class="availability-note">Local test only: the inquiry is stored on this computer. No email has been sent.</p>{% endif %}
-  <p class="small">Your reference: <code>{{ reference }}</code></p>
-  <a class="button" href="/">Return to Pretiola </a>
+  <h1>We’ve received your message</h1>
+  <p class="lede">Thank you for writing to Pretiola. If we can help, we’ll email you to discuss the next steps.</p>
+  {% if local_preview %}<p class="availability-note">This local test saved your message on this computer.</p>{% endif %}
+  <p>Keep this reference in case you need to <a href="mailto:contact@pretiola.org">contact us</a>.</p>
+  <p><code>{{ reference }}</code></p>
+  <a class="text-link" href="/">Return to Pretiola</a>
 </section>
 {% endblock content %}

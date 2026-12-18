@@ -94,7 +94,8 @@ async fn native_forms_save_redirect_and_deduplicate() {
         let receipt = client.get(&location).send().await.unwrap();
         assert_eq!(receipt.status(), 200);
         let html = receipt.text().await.unwrap();
-        assert!(html.contains("Your inquiry has been saved"));
+        assert!(html.contains("We’ve received your message"));
+        assert!(html.contains("Keep this reference"));
         assert!(!html.contains("synthetic@example.org"));
     }
     assert_eq!(
@@ -107,6 +108,135 @@ async fn native_forms_save_redirect_and_deduplicate() {
         404
     );
 }
+
+#[actix_web::test]
+async fn forms_separate_volunteers_ministries_and_gifts() {
+    let (address, client, _) = app().await;
+    for page in ["contribute", "for_ministries"] {
+        let html = client
+            .get(format!("{address}/{page}.html"))
+            .send()
+            .await
+            .unwrap()
+            .text()
+            .await
+            .unwrap();
+        let (intro, rest) = html.split_once("<form method=\"post\"").unwrap();
+        let fields = rest.split_once("</form>").unwrap().0;
+        assert!(intro.contains("id=\"introduction\""));
+        assert!(fields.contains("All fields are required."));
+        for retired in ["availability", "timezone", "interests", "referral"] {
+            assert!(!fields.contains(&format!("name=\"{retired}\"")));
+        }
+        assert!(fields.contains("href=\"/privacy.html\""));
+        if page == "contribute" {
+            assert!(intro.contains("Support the Piglet Project through the Sr. Dolores Foundation"));
+            assert!(intro.contains("Request help for your ministry"));
+            assert!(fields.contains("Send my introduction"));
+            assert_eq!(fields.matches("<option ").count(), 4);
+            for choice in ["Share a skill", "Mentor a volunteer", "Learn with a mentor"] {
+                assert!(fields.contains(choice));
+            }
+            assert!(!fields.contains("value=\"donor\""));
+            assert!(!fields.contains("value=\"ministry\""));
+            assert!(!fields.contains("represent a ministry"));
+        } else {
+            assert!(fields.contains("Send my request"));
+            assert!(fields.contains("who will attend, what questions they have and when"));
+            assert!(fields.contains("Country where your ministry works"));
+            assert!(!fields.contains("name=\"mode\""));
+            assert!(!fields.contains("placement"));
+        }
+    }
+}
+
+#[actix_web::test]
+async fn volunteer_roles_and_multiline_messages_work_without_extra_details() {
+    let (address, client, _) = app().await;
+    for role in ["professional", "mentoring", "learning", "unrecognized"] {
+        let (cookie, mut f) = form(&client, &address, "contribute").await;
+        f.insert("mode".into(), role.into());
+        f.insert(
+            "message".into(),
+            "A test introduction.\r\nTwo hours each month.".into(),
+        );
+        let response = client
+            .post(format!("{address}/inquiries/contributor"))
+            .header("Cookie", cookie)
+            .form(&f)
+            .send()
+            .await
+            .unwrap();
+        if role == "unrecognized" {
+            assert_eq!(response.status(), 422);
+            let html = response.text().await.unwrap();
+            assert!(html.contains("Choose how you’d like to volunteer."));
+            assert!(html.contains("href=\"#mode\""));
+        } else {
+            assert_eq!(response.status(), 303);
+        }
+    }
+}
+
+#[actix_web::test]
+async fn parish_requests_preserve_the_message_when_details_are_missing() {
+    let (address, client, _) = app().await;
+    let (cookie, mut f) = form(&client, &address, "for_ministries").await;
+    f.remove("country");
+    f.remove("consent");
+    f.insert(
+        "message".into(),
+        "A talk for parish leaders.\r\nNext May.".into(),
+    );
+    let response = client
+        .post(format!("{address}/inquiries/ministry"))
+        .header("Cookie", cookie)
+        .form(&f)
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(response.status(), 422);
+    let html = response.text().await.unwrap();
+    assert!(html.contains("Please check your request"));
+    assert!(html.contains("Enter the country where your ministry works."));
+    assert!(html.contains("Confirm that you can write on behalf of your ministry"));
+    assert!(html.contains("A talk for parish leaders.\nNext May."));
+    assert!(!html.contains("id=\"error-message\""));
+}
+
+#[actix_web::test]
+async fn previously_open_forms_keep_their_answers_during_corrections() {
+    let (address, client, _) = app().await;
+    for old_role in ["donor", "ministry"] {
+        let (cookie, mut f) = form(&client, &address, "contribute").await;
+        f.insert("mode".into(), old_role.into());
+        f.insert("referral".into(), "Parish bulletin".into());
+        f.remove("consent");
+        let url = format!("{address}/inquiries/contributor");
+        let response = client
+            .post(&url)
+            .header("Cookie", &cookie)
+            .form(&f)
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(response.status(), 422);
+        let html = response.text().await.unwrap();
+        assert!(html.contains(&format!("value=\"{old_role}\" selected")));
+        assert!(html.contains("value=\"Parish bulletin\""));
+        assert!(html.contains("I agree to be contacted about this message."));
+        f.insert("consent".into(), "yes".into());
+        let response = client
+            .post(&url)
+            .header("Cookie", &cookie)
+            .form(&f)
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(response.status(), 303);
+    }
+}
+
 #[actix_web::test]
 async fn errors_preserve_and_escape_input_without_saving() {
     let (address, client, _) = app().await;

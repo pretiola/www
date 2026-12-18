@@ -49,6 +49,8 @@ impl Inquiry {
         ] {
             *s = s.trim().to_string();
         }
+        // Browsers encode line breaks in native textarea submissions as CRLF.
+        self.message = self.message.replace("\r\n", "\n");
         self.email = self.email.to_lowercase();
     }
     pub fn validate(&self, kind: &str) -> BTreeMap<String, String> {
@@ -56,27 +58,34 @@ impl Inquiry {
         let mut field = |key: &str, label: &str, value: &str, required: bool, max: usize| {
             if required && value.is_empty() {
                 errors.insert(key.into(), format!("Enter {label}."));
-            } else if value.chars().count() > max
-                || value
-                    .chars()
-                    .any(|c| c.is_control() && c != '\n' && c != '\t')
+            } else if value.chars().count() > max {
+                errors.insert(
+                    key.into(),
+                    format!("Use no more than {max} characters for {label}."),
+                );
+            } else if value
+                .chars()
+                .any(|c| c.is_control() && c != '\n' && c != '\t')
             {
-                errors.insert(key.into(), format!("Use no more than {max} characters for {label}, without control characters."));
+                errors.insert(
+                    key.into(),
+                    format!("Remove unsupported characters from {label}."),
+                );
             }
         };
         field("name", "your name", &self.name, true, 120);
         field("email", "your email address", &self.email, true, 254);
-        field("message", "a short description", &self.message, true, 2000);
+        field("message", "your message", &self.message, true, 2000);
         field(
             "organization",
-            "your organization",
+            "the name of your ministry or organization",
             &self.organization,
             kind == "ministry",
             160,
         );
         field(
             "country",
-            "your country",
+            "the country where your ministry works",
             &self.country,
             kind == "ministry",
             120,
@@ -89,28 +98,29 @@ impl Inquiry {
         ] {
             field(key, key, value, false, 200);
         }
-        if self.email.parse::<lettre::Address>().is_err()
-            || self.email.chars().any(char::is_whitespace)
+        if !errors.contains_key("email")
+            && (self.email.parse::<lettre::Address>().is_err()
+                || self.email.chars().any(char::is_whitespace))
         {
             errors.insert(
                 "email".into(),
-                "Enter a valid reply email address, such as name@example.org.".into(),
+                "Enter an email address in the format name@example.org.".into(),
             );
         }
+        // Older forms submitted from an open tab may still use donor or ministry.
         if kind == "contributor"
             && !["professional", "mentoring", "learning", "donor", "ministry"]
                 .contains(&self.mode.as_str())
         {
-            errors.insert(
-                "mode".into(),
-                "Choose the kind of contribution you are interested in.".into(),
-            );
+            errors.insert("mode".into(), "Choose how you’d like to volunteer.".into());
         }
         if self.consent != "yes" {
-            errors.insert(
-                "consent".into(),
-                "Confirm that we may reply about this inquiry.".into(),
-            );
+            let prompt = if kind == "ministry" {
+                "Confirm that you can write on behalf of your ministry and that we may reply."
+            } else {
+                "Confirm that we may reply to your message."
+            };
+            errors.insert("consent".into(), prompt.into());
         }
         errors
     }

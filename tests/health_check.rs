@@ -38,6 +38,18 @@ async fn health_check_works() {
     assert!(body.contains("ministry-intake"));
     assert!(body.contains("Binzi, Uganda"));
     assert!(body.contains(r##"href="#poc">See our work"##));
+    // Keep the painting in the introduction even without the desktop grid.
+    let intro = body
+        .split_once(r#"id="home""#)
+        .unwrap()
+        .1
+        .split_once("</section>")
+        .unwrap()
+        .0;
+    assert_eq!(body.matches(r#"id="mhri-artwork""#).count(), 1);
+    assert!(intro.contains(r#"id="mhri-artwork""#));
+    assert!(intro.contains("le-bon-pasteur.png"));
+    assert!(intro.contains("Sr. Dolores Foundation"));
     let work = body.find(r#"id="poc""#).unwrap();
     let services = body.find(r#"id="advisory""#).unwrap();
     let about = body.find(r#"id="about""#).unwrap();

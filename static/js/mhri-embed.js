@@ -2,6 +2,7 @@
 const painting = document.getElementById('mhri-artwork');
 if (painting) {
   const frame = document.createElement('iframe');
+  const header = document.querySelector('.site-header');
   frame.title = 'The Good Shepherd — animated MHRI painting';
   frame.src = '/static/mhri/index.html?v=20260920-scroll-clouds';
   frame.tabIndex = -1;
@@ -20,21 +21,25 @@ if (painting) {
   painting.addEventListener('pointerdown', () => sendHover(false), {passive: true});
   mouseInteraction.addEventListener('change', () => sendHover(false));
   let scrollFrame = 0;
-  let lastState = '';
+  let lastState;
   const updateScroll = () => {
     scrollFrame = 0;
     const rect = painting.getBoundingClientRect();
-    const visible = !document.hidden && rect.bottom > 0 && rect.top < window.innerHeight;
+    const covered = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+    const visible = !document.hidden && rect.bottom > covered && rect.top < window.innerHeight;
     const mobile = !mouseInteraction.matches;
-    // Normalize page scroll over the painting's visible passage through the viewport.
-    const progress = Math.max(0, Math.min(1,
-      (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-    const state = JSON.stringify({type: 'pretiola-art-scroll', mobile, visible,
-      progress: mobile && visible ? progress : null});
-    if (state !== lastState) {
-      frame.contentWindow?.postMessage(JSON.parse(state), window.location.origin);
-      lastState = state;
+    let progress = null;
+    if (mobile && visible) {
+      // A painting already in view at the top of the page starts at zero.
+      // Finish as its bottom edge disappears behind the sticky header.
+      const y = window.scrollY;
+      const start = Math.max(0, y + rect.top - window.innerHeight);
+      const end = y + rect.bottom - covered;
+      progress = Math.max(0, Math.min(1, (y - start) / Math.max(1, end - start)));
     }
+    if (lastState?.mobile === mobile && lastState.visible === visible && lastState.progress === progress) return;
+    lastState = {type: 'pretiola-art-scroll', mobile, visible, progress};
+    frame.contentWindow?.postMessage(lastState, window.location.origin);
   };
   const scheduleScroll = () => {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
@@ -48,11 +53,11 @@ if (painting) {
   window.addEventListener('message', event => {
     if (event.source === frame.contentWindow && event.origin === window.location.origin
       && event.data?.type === 'pretiola-art-ready') {
-      lastState = '';
+      lastState = undefined;
       scheduleScroll();
     }
   });
-  frame.addEventListener('load', () => { lastState = ''; scheduleScroll(); });
+  frame.addEventListener('load', () => { lastState = undefined; scheduleScroll(); });
   painting.replaceChildren(frame);
   scheduleScroll();
 }

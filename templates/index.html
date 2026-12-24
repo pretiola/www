@@ -13,7 +13,22 @@
       </div>
       <figure class="hero-art">
         <div class="art-frame">
-          <div class="mhri-window" id="mhri-artwork"><img src="/static/mhri/art/le-bon-pasteur.png" alt="Christ carrying a sheep across his shoulders in a wooded landscape" width="798" height="1260"></div>
+          <div class="mhri-window" id="mhri-artwork" data-mhri-embed data-mhri-header=".site-header">
+            <script>
+              // Keep the static landscape out of the first frame while MHRI prepares local conditions.
+              (() => {
+                const host = document.currentScript.parentElement;
+                host.classList.add('awaiting-scene');
+                const restore = () => host.classList.remove('awaiting-scene');
+                document.addEventListener('DOMContentLoaded', () => {
+                  if (!host.querySelector('iframe')) restore();
+                }, {once: true});
+                // A blocked frame or failed scene never fades in. Keep the image underneath it.
+                setTimeout(restore, 16000);
+              })();
+            </script>
+            <img src="/static/mhri/art/le-bon-pasteur.png" fetchpriority="low" alt="Christ carrying a sheep across his shoulders in a wooded landscape" width="798" height="1260">
+          </div>
         </div>
         <figcaption><span lang="fr">Le Bon Pasteur</span> · The Good Shepherd</figcaption>
       </figure>
@@ -116,6 +131,6 @@
     <a href="https://srdolores-foundation.it/get_involved.html#donation-information">Support the Piglet Project<span class="sr-only"> through the Sr. Dolores Foundation</span></a>
   </div>
 </section>
-<script src="/static/js/mhri-embed.js?v=20261223-hero" defer></script>
+<script defer src="https://mhri.net/embed.js"></script>
 <script src="/static/js/faith-video.js?v=20261129" defer></script>
 {% endblock content %}

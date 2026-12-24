@@ -48,7 +48,12 @@ async fn health_check_works() {
         .0;
     assert_eq!(body.matches(r#"id="mhri-artwork""#).count(), 1);
     assert!(intro.contains(r#"id="mhri-artwork""#));
-    assert!(intro.contains("le-bon-pasteur.png"));
+    assert!(intro.contains(r#"data-mhri-embed data-mhri-header=".site-header""#));
+    assert!(intro.contains(r#"src="/static/mhri/art/le-bon-pasteur.png""#));
+    assert!(intro.contains("alt=\"Christ carrying a sheep"));
+    assert_eq!(body.matches("https://mhri.net/embed.js").count(), 1);
+    assert!(!body.contains("mhri-embed.js"));
+    assert!(!body.contains("data-mhri-clouds"));
     assert!(intro.contains("Sr. Dolores Foundation"));
     let work = body.find(r#"id="poc""#).unwrap();
     let services = body.find(r#"id="advisory""#).unwrap();

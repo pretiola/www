@@ -112,6 +112,10 @@ img { display:block; max-width:100%; }
 .mhri-window { position:relative; width:100%; aspect-ratio:4 / 5; overflow:hidden; border-radius:48% 48% 0 0; background:#302d27; }
 .mhri-window > img,.mhri-window iframe { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
 .mhri-window > img { object-fit:cover; object-position:top; }
+@media screen {
+ .mhri-window.awaiting-scene { background:radial-gradient(ellipse at 50% 38%,#a99578,#5d4a35 65%,#302d27); }
+ .mhri-window.awaiting-scene > img { opacity:0; }
+}
 /* The frame never receives gestures; desktop mouse hover is forwarded by the parent. */
 .mhri-window iframe { pointer-events:none; }
 .mhri-window { touch-action:auto; }

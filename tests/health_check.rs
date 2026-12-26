@@ -63,6 +63,42 @@ async fn health_check_works() {
 }
 
 #[actix_web::test]
+async fn founder_profiles_are_separate_from_pretiola_accounts() {
+    let address = spawn_app();
+    let html = reqwest::get(&address).await.unwrap().text().await.unwrap();
+    let founder = html
+        .split_once(r#"id="advisor""#)
+        .unwrap()
+        .1
+        .split_once("</article>")
+        .unwrap()
+        .0;
+    let footer = html.split_once("<footer").unwrap().1;
+    for (label, personal, organization) in [
+        ("X (Twitter)", "x.com/headertag", "x.com/pretiolaorg"),
+        (
+            "LinkedIn",
+            "www.linkedin.com/in/jourdain-alexander-casale",
+            "www.linkedin.com/company/pretiola-initiative",
+        ),
+        ("GitHub", "github.com/headertag", "github.com/pretiola"),
+    ] {
+        let link = founder
+            .split_once(&format!(r#"href="https://{personal}""#))
+            .unwrap_or_else(|| panic!("Missing personal {label} profile"))
+            .1
+            .split_once("</a>")
+            .unwrap()
+            .0;
+        assert!(
+            link.contains(&format!(">{label}</span>")),
+            "Missing {label} text for Lynx"
+        );
+        assert!(footer.contains(&format!(r#"href="https://{organization}""#)));
+    }
+}
+
+#[actix_web::test]
 async fn all_pages_return_200() {
     let address = spawn_app();
     let client = reqwest::Client::new();

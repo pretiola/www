@@ -4,7 +4,7 @@ use crate::{
 };
 use actix_web::{
     cookie::{time::Duration, Cookie, SameSite},
-    http::StatusCode,
+    http::{header::HeaderValue, StatusCode},
     web, HttpRequest, HttpResponse,
 };
 use std::{collections::BTreeMap, net::IpAddr};
@@ -38,6 +38,12 @@ impl SiteConfig {
             trust_fly_proxy: production
                 && std::env::var("TRUST_FLY_PROXY").as_deref() == Ok("true"),
         })
+    }
+
+    fn allows_form_origin(&self, origin: &HeaderValue) -> bool {
+        // Both public hosts serve the forms. Keep receipt URLs on the configured origin.
+        origin == self.origin.as_str()
+            || (self.origin == "https://pretiola.org" && origin == "https://www.pretiola.org")
     }
 }
 fn kind(page: &str) -> Option<&'static str> {
@@ -189,8 +195,8 @@ pub async fn submit(
         status = StatusCode::TOO_MANY_REQUESTS;
     } else if req
         .headers()
-        .get("Origin")
-        .is_some_and(|v| v.to_str().ok() != Some(&cfg.origin))
+        .get_all("Origin")
+        .any(|origin| !cfg.allows_form_origin(origin))
         || req
             .headers()
             .get("Sec-Fetch-Site")

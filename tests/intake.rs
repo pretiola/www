@@ -3,6 +3,9 @@ use pretiola::{forms::SiteConfig, inquiries::Store, startup::run_with_store};
 use std::collections::HashMap;
 use std::net::TcpListener;
 async fn app() -> (String, reqwest::Client, web::Data<Store>) {
+    app_with_origin(None).await
+}
+async fn app_with_origin(origin: Option<&str>) -> (String, reqwest::Client, web::Data<Store>) {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let address = format!("http://127.0.0.1:{}", listener.local_addr().unwrap().port());
     let store = web::Data::new(Store::memory());
@@ -10,8 +13,8 @@ async fn app() -> (String, reqwest::Client, web::Data<Store>) {
         listener,
         store.clone(),
         SiteConfig {
-            origin: address.clone(),
-            production: false,
+            origin: origin.unwrap_or(&address).to_owned(),
+            production: origin.is_some(),
             trust_fly_proxy: false,
         },
     )
@@ -107,6 +110,62 @@ async fn native_forms_save_redirect_and_deduplicate() {
             .status(),
         404
     );
+}
+
+#[actix_web::test]
+async fn both_public_hosts_accept_native_forms_and_return_canonical_receipts() {
+    let apex = "https://pretiola.org";
+    let (address, client, _) = app_with_origin(Some(apex)).await;
+    for host in ["www.pretiola.org", "pretiola.org"] {
+        for (page, kind) in [
+            ("contribute", "contributor"),
+            ("for_ministries", "ministry"),
+        ] {
+            let (cookie, mut fields) = form(&client, &address, page).await;
+            fields.insert("email".into(), format!("{host}@example.org"));
+            let response = client
+                .post(format!("{address}/inquiries/{kind}"))
+                .header("Host", host)
+                .header("Origin", format!("https://{host}"))
+                .header("Sec-Fetch-Site", "same-origin")
+                .header("Cookie", cookie)
+                .form(&fields)
+                .send()
+                .await
+                .unwrap();
+            assert_eq!(response.status(), 303, "{host} {page}");
+            let location = response.headers()["location"].to_str().unwrap();
+            let path = location.strip_prefix(apex).unwrap();
+            assert!(path.starts_with("/inquiries/received?receipt="));
+            let receipt = client.get(format!("{address}{path}")).send().await.unwrap();
+            assert_eq!(receipt.status(), 200);
+        }
+    }
+}
+
+#[actix_web::test]
+async fn www_exception_is_limited_to_the_exact_https_origin() {
+    let (address, client, _) = app_with_origin(Some("https://pretiola.org")).await;
+    let (cookie, fields) = form(&client, &address, "contribute").await;
+    for (origin, site) in [
+        ("http://www.pretiola.org", "same-origin"),
+        ("https://www.pretiola.org:8443", "same-origin"),
+        ("https://www.pretiola.org.example.org", "same-origin"),
+        ("https://other.pretiola.org", "same-site"),
+        ("null", "same-origin"),
+        ("https://www.pretiola.org", "cross-site"),
+    ] {
+        let response = client
+            .post(format!("{address}/inquiries/contributor"))
+            .header("Cookie", &cookie)
+            .header("Origin", origin)
+            .header("Sec-Fetch-Site", site)
+            .form(&fields)
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(response.status(), 403, "{origin} {site}");
+    }
 }
 
 #[actix_web::test]
@@ -262,18 +321,17 @@ async fn cross_site_tokens_and_oversized_requests_are_rejected() {
     let (address, client, _) = app().await;
     let (cookie, f) = form(&client, &address, "contribute").await;
     let url = format!("{address}/inquiries/contributor");
-    assert_eq!(
-        client
+    for origin in ["https://evil.example", "https://www.pretiola.org"] {
+        let response = client
             .post(&url)
             .header("Cookie", &cookie)
-            .header("Origin", "https://evil.example")
+            .header("Origin", origin)
             .form(&f)
             .send()
             .await
-            .unwrap()
-            .status(),
-        403
-    );
+            .unwrap();
+        assert_eq!(response.status(), 403);
+    }
     assert_eq!(
         client.post(&url).form(&f).send().await.unwrap().status(),
         403
